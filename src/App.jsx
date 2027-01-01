@@ -217,7 +217,7 @@ function Members(){
  return <><PageTitle eyebrow="COMMUNITY" title="Members" description="Invite people, manage workspace roles and review access." action={<button className="secondary-button" onClick={load} disabled={loading}>Refresh</button>}/>
  <section className="panel" style={{padding:20,marginBottom:18}}>
   <div className="panel-heading"><div><h3>Invite a member</h3><p>Send a secure Supabase invitation to join your workspace.</p></div><span className="soft-label">OWNER CONTROL</span></div>
-  <form onSubmit={invite} style={{display:'grid',gridTemplateColumns:'minmax(180px,1fr) 140px auto',gap:10,alignItems:'end'}}>
+  <form onSubmit={invite} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:10,alignItems:'end'}}>
    <label style={{display:'grid',gap:6}}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="member@example.com" required/></label>
    <label style={{display:'grid',gap:6}}>Workspace role<select value={role} onChange={e=>setRole(e.target.value)}><option value="member">Member</option><option value="admin">Admin</option></select></label>
    <button className="primary-button" disabled={busy||!email.trim()}><UserPlus size={15}/> {busy?'Sending…':'Send invite'}</button>
@@ -240,7 +240,7 @@ function VIP(){
  async function revoke(member){if(!window.confirm('Revoke VIP access for '+member.jid+'?'))return;setBusy(true);setError('');try{await apiRequest('/api/dashboard/vip-members/revoke',{method:'POST',body:{number:member.jid}});await load();}catch(e){setError(e.message||'Could not revoke VIP access.');}finally{setBusy(false);}}
  return <><PageTitle eyebrow="MEMBERSHIP" title="VIP management" description="Issue time-limited VIP access codes and manage active memberships." action={<button className="secondary-button" onClick={load} disabled={loading}>Refresh</button>}/>
  <section className="panel" style={{padding:20,marginBottom:18}}><div className="panel-heading"><div><h3>Generate VIP passcode</h3><p>Codes are generated securely by the bot service and shown only once.</p></div><span className="soft-label">OWNER ONLY</span></div>
- <form onSubmit={createCode} style={{display:'grid',gridTemplateColumns:'minmax(160px,1fr) 130px 150px auto',gap:10,alignItems:'end'}}>
+ <form onSubmit={createCode} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))',gap:10,alignItems:'end'}}>
  <label style={{display:'grid',gap:6}}>WhatsApp number<input value={number} onChange={e=>setNumber(e.target.value)} placeholder="2637XXXXXXXX" required/></label>
  <label style={{display:'grid',gap:6}}>Code expiry (min)<input type="number" min="1" max="1440" value={codeMinutes} onChange={e=>setCodeMinutes(e.target.value)}/></label>
  <label style={{display:'grid',gap:6}}>VIP duration (min)<input type="number" min="1" max="525600" value={sessionMinutes} onChange={e=>setSessionMinutes(e.target.value)}/></label>
