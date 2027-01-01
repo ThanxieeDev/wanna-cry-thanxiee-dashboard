@@ -6,13 +6,21 @@
 
 **Your control centre for WhatsApp sessions, community and AI.**
 
-[Open dashboard](https://thanxie-dev.vercel.app) · [Bot repository](https://github.com/ThanxieeDev/wanna-cry)
+[Open dashboard](https://thanxie-dev.vercel.app) · [Portfolio](https://thanxie-dev.vercel.app/portfolio.html) · [Bot repository](https://github.com/ThanxieeDev/wanna-cry)
 
 <a href="https://wa.me/263780706629"><img src="public/whatsapp.svg" width="42" height="42" alt="WhatsApp"></a>
 &nbsp;&nbsp;
 <a href="https://github.com/ThanxieeDev"><img src="public/github.svg" width="42" height="42" alt="GitHub"></a>
 
 </div>
+
+## Features
+
+- Supabase sign-in and account settings
+- WhatsApp session pairing and session controls
+- Workspace member invitations and role management
+- VIP passcode generation and revocation
+- Workspace activity history and integration health checks
 
 ## Stack
 
@@ -35,6 +43,14 @@ Set these in Vercel:
 - `VITE_API_BASE_URL` — Render bot API URL.
 
 Only the public Supabase key belongs in the browser. Keep service-role keys, WhatsApp credentials and provider secrets on the server.
+
+## Database setup
+
+Apply `supabase/migrations/20270101_dashboard_admin_features.sql` from the bot repository in the Supabase SQL Editor to enable the workspace activity timeline. The workspace and workspace-member tables must already exist. Owner-only dashboard actions also require the owner's Supabase Auth UUID in `OWNER_AUTH_USER_IDS` on Render.
+
+## Portfolio
+
+Visit the [THANXIEE DEV portfolio](https://thanxie-dev.vercel.app/portfolio.html).
 
 ## Live connection
 
